@@ -1,0 +1,59 @@
+theme: 'auto'
+server:
+  address: 'tcp://:9091/'
+log:
+  level: 'info'
+totp:
+  issuer: 'auth.example.com'
+authentication_backend:
+  file:
+    path: '/config/users_database.yml'
+access_control:
+  default_policy: 'two_factor'
+session:
+  cookies:
+    - domain: 'example.com'
+      authelia_url: 'https://auth.example.com'
+storage:
+  local:
+    path: '/data/db.sqlite3'
+notifier:
+  filesystem:
+    filename: '/data/notification.txt'
+identity_validation:
+  elevated_session:
+    require_second_factor: true
+regulation:
+  max_retries: 3
+  find_time: '2 minutes'
+  ban_time: '5 minutes'
+identity_providers:
+  oidc:
+    jwks:
+      - key_id: 'main'
+        algorithm: 'RS256'
+        use: 'sig'
+        key: {{ secret "/secrets/oidc_jwks_private.pem" | mindent 10 "|" | msquote }}
+    clients:
+      - client_id: 'immich'
+        client_name: 'Immich'
+        client_secret: 'CHANGE_ME_PBKDF2_DIGEST'
+        public: false
+        token_endpoint_auth_method: 'client_secret_post'
+        authorization_policy: 'two_factor'
+        require_pkce: false
+        pkce_challenge_method: ''
+        redirect_uris:
+          - 'https://immich.example.com/auth/login'
+          - 'https://immich.example.com/user-settings'
+          - 'app.immich:///oauth-callback'
+        scopes:
+          - 'openid'
+          - 'profile'
+          - 'email'
+        response_types:
+          - 'code'
+        grant_types:
+          - 'authorization_code'
+        access_token_signed_response_alg: 'none'
+        userinfo_signed_response_alg: 'none'

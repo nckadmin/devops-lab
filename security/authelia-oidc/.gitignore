@@ -1,0 +1,15 @@
+*.pem
+*.key
+*.7z
+*.env
+.env*
+*secret*
+*hash*
+users_database.yml
+configuration.yml
+notification.txt
+*.sqlite3
+*.old
+*.old[0-9]*
+test-leak*
+scripts/

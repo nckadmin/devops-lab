@@ -1,0 +1,8 @@
+users:
+  CHANGE_LOGIN:
+    disabled: false
+    displayname: "CHANGE_NAME"
+    password: "CHANGE_ME_ARGON2_DIGEST"
+    email: "user@example.com"
+    groups:
+      - admins
